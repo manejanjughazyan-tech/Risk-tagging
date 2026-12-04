@@ -105,6 +105,43 @@
       margin-top: 2px;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .lang-btn.active {
+      background: var(--orange);
+      color: #FFFFFF;
+    }
+
     .btn-export {
       display: inline-flex;
       align-items: center;
@@ -112,7 +149,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       color: var(--text-main);
-      padding: 10px 16px;
+      padding: 9px 16px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
@@ -956,7 +993,7 @@
 
     @media print {
       body { background: #FFFFFF; color: #000000; padding: 0; }
-      .btn-export, .tabs-bar, .filter-bar, .sim-shortcut { display: none !important; }
+      .btn-export, .lang-switcher, .tabs-bar, .filter-bar, .sim-shortcut { display: none !important; }
       .tab-panel { display: block !important; margin-bottom: 24px; }
       .category-card.collapsed .category-body { display: flex !important; }
       .kpi-card, .category-card, .panel-box, .table-wrap { border: 1px solid #CBD5E1; background: #FFFFFF; color: #000000; }
@@ -981,26 +1018,32 @@
         </div>
         <div class="header-title">
           <h1>Player Categorization &amp; Tagging System</h1>
-          <p>Հաճախորդների թեգավորման, սեգմենտավորման և ֆռոդի կանխարգելման միասնական 24/7 համակարգ</p>
+          <p id="headerSubtitle">Հաճախորդների թեգավորման, սեգմենտավորման և ֆռոդի կանխարգելման միասնական 24/7 համակարգ</p>
         </div>
       </div>
-      <button class="btn-export" onclick="window.print()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="6 9 6 2 18 2 18 9"/>
-          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-          <rect x="6" y="14" width="12" height="8"/>
-        </svg>
-        Տպել / Export PDF
-      </button>
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" id="lang-hy" onclick="setLanguage('hy')">HY</button>
+          <button type="button" class="lang-btn" id="lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
+        <button class="btn-export" onclick="window.print()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span id="exportBtnText">Տպել / Export PDF</span>
+        </button>
+      </div>
     </header>
 
     <!-- KPI CARDS -->
     <section class="kpi-grid">
-      <div class="kpi-card" onclick="goToCategoriesCollapsed()" title="Սեղմեք՝ կատեգորիաների ցանկը տեսնելու համար">
+      <div class="kpi-card" id="kpiCard1" onclick="goToCategoriesCollapsed()">
         <div class="kpi-info">
-          <div class="kpi-label">ԿԱՏԵԳՈՐԻԱՆԵՐ</div>
-          <div class="kpi-value">4 Կատեգորիա</div>
-          <div class="kpi-sub" style="color: var(--orange);">Հիմնական բաժիններ</div>
+          <div class="kpi-label" id="kpi1Label">ԿԱՏԵԳՈՐԻԱՆԵՐ</div>
+          <div class="kpi-value" id="kpi1Value">4 Կատեգորիա</div>
+          <div class="kpi-sub" id="kpi1Sub" style="color: var(--orange);">Հիմնական բաժիններ</div>
         </div>
         <div class="kpi-icon" style="color: var(--orange);">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1011,11 +1054,11 @@
         </div>
       </div>
 
-      <div class="kpi-card" onclick="goToTagsExpanded()" title="Սեղմեք՝ բոլոր 19 թեգերը բացելու համար">
+      <div class="kpi-card" id="kpiCard2" onclick="goToTagsExpanded()">
         <div class="kpi-info">
-          <div class="kpi-label">ՍՏԱՆԴԱՐՏ ԹԵԳԵՐ</div>
-          <div class="kpi-value">19 Թեգ</div>
-          <div class="kpi-sub" style="color: var(--amber);">Multi-Tag System</div>
+          <div class="kpi-label" id="kpi2Label">ՍՏԱՆԴԱՐՏ ԹԵԳԵՐ</div>
+          <div class="kpi-value" id="kpi2Value">19 Թեգ</div>
+          <div class="kpi-sub" id="kpi2Sub" style="color: var(--amber);">Multi-Tag System</div>
         </div>
         <div class="kpi-icon" style="color: var(--amber);">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1025,11 +1068,11 @@
         </div>
       </div>
 
-      <div class="kpi-card" onclick="switchTab('simulator')" title="Անցնել Live Flow Սիմուլյատոր">
+      <div class="kpi-card" id="kpiCard3" onclick="switchTab('simulator')">
         <div class="kpi-info">
-          <div class="kpi-label">ՖՌՈԴԻ ԸՆԴԳՐԿՈՒՄ</div>
-          <div class="kpi-value">100% Ծածկույթ</div>
-          <div class="kpi-sub" style="color: var(--purple);">Product + KYC + Network</div>
+          <div class="kpi-label" id="kpi3Label">ՖՌՈԴԻ ԸՆԴԳՐԿՈՒՄ</div>
+          <div class="kpi-value" id="kpi3Value">100% Ծածկույթ</div>
+          <div class="kpi-sub" id="kpi3Sub" style="color: var(--purple);">Product + KYC + Network</div>
         </div>
         <div class="kpi-icon" style="color: var(--purple);">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1039,11 +1082,11 @@
         </div>
       </div>
 
-      <div class="kpi-card" onclick="switchTab('matrix')" title="Անցնել SOP Matrix քարտեզ">
+      <div class="kpi-card" id="kpiCard4" onclick="switchTab('matrix')">
         <div class="kpi-info">
-          <div class="kpi-label">ՍՏԱՆԴԱՐՏ SOP</div>
-          <div class="kpi-value">10 Սցենար</div>
-          <div class="kpi-sub" style="color: var(--green);">24/7 SOP Flow</div>
+          <div class="kpi-label" id="kpi4Label">ՍՏԱՆԴԱՐՏ SOP</div>
+          <div class="kpi-value" id="kpi4Value">10 Սցենար</div>
+          <div class="kpi-sub" id="kpi4Sub" style="color: var(--green);">24/7 SOP Flow</div>
         </div>
         <div class="kpi-icon" style="color: var(--green);">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1063,14 +1106,14 @@
           <line x1="3" y1="9" x2="21" y2="9"/>
           <line x1="9" y1="21" x2="9" y2="9"/>
         </svg>
-        1. Taxonomy Explorer (Կատեգորիաներ և Թեգեր)
+        <span id="tab1Text">1. Taxonomy Explorer (Կատեգորիաներ և Թեգեր)</span>
       </button>
       <button class="tab-btn" id="tab-btn-simulator" onclick="switchTab('simulator')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="4" y="4" width="16" height="16" rx="2"/>
           <rect x="9" y="9" width="6" height="6"/>
         </svg>
-        2. Live Flow Simulator (Սիմուլյատոր)
+        <span id="tab2Text">2. Live Flow Simulator (Սիմուլյատոր)</span>
       </button>
       <button class="tab-btn" id="tab-btn-matrix" onclick="switchTab('matrix')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1079,7 +1122,7 @@
           <line x1="16" y1="13" x2="8" y2="13"/>
           <line x1="16" y1="17" x2="8" y2="17"/>
         </svg>
-        3. SOP Matrix (Գործառնական Քարտեզ)
+        <span id="tab3Text">3. SOP Matrix (Գործառնական Քարտեզ)</span>
       </button>
     </nav>
 
@@ -1094,16 +1137,16 @@
           <input type="text" id="taxonomySearch" placeholder="Փնտրել թեգ (օր. Live Casino, P2P, Verification, Photoshop)..." oninput="renderTaxonomy()" />
         </div>
         <div class="filter-controls">
-          <span class="filter-label">Ռիսկի մակարդակ՝</span>
-          <button class="pill-btn active" onclick="setRiskFilter('ALL', this)">Բոլորը</button>
+          <span class="filter-label" id="riskFilterLabel">Ռիսկի մակարդակ՝</span>
+          <button class="pill-btn active" id="filterAllBtn" onclick="setRiskFilter('ALL', this)">Բոլորը</button>
           <button class="pill-btn" onclick="setRiskFilter('Critical', this)" style="color: var(--red);">Critical</button>
           <button class="pill-btn" onclick="setRiskFilter('High', this)" style="color: var(--orange);">High</button>
           <button class="pill-btn" onclick="setRiskFilter('Medium', this)" style="color: var(--amber);">Medium</button>
           <button class="pill-btn" onclick="setRiskFilter('Warning', this)" style="color: var(--purple);">Warning</button>
           <button class="pill-btn" onclick="setRiskFilter('Tool/Process', this)" style="color: var(--green);">Tool/Process</button>
           <div class="accordion-actions">
-            <button class="pill-btn" onclick="toggleAllCategories(false)">Բացել բոլորը</button>
-            <button class="pill-btn" onclick="toggleAllCategories(true)">Փակել բոլորը</button>
+            <button class="pill-btn" id="expandAllBtn" onclick="toggleAllCategories(false)">Բացել բոլորը</button>
+            <button class="pill-btn" id="collapseAllBtn" onclick="toggleAllCategories(true)">Փակել բոլորը</button>
           </div>
         </div>
       </div>
@@ -1116,34 +1159,34 @@
       <div class="sim-layout">
         <div class="panel-box">
           <div class="panel-header">
-            <h3>Արագ Սցենարներ (Standard SOP Presets)</h3>
-            <button class="btn-reset" onclick="resetSimulator()">Մաքրել (Reset)</button>
+            <h3 id="presetsTitle">Արագ Սցենարներ (Standard SOP Presets)</h3>
+            <button class="btn-reset" id="resetBtn" onclick="resetSimulator()">Մաքրել (Reset)</button>
           </div>
           <div class="presets-grid" id="presetsContainer"></div>
 
           <div class="panel-header" style="margin-top: 10px;">
-            <h3>Ընտրեք թեգերը ըստ կատեգորիաների</h3>
+            <h3 id="selectTagsTitle">Ընտրեք թեգերը ըստ կատեգորիաների</h3>
           </div>
           <div id="simulatorTagsContainer"></div>
         </div>
 
         <div class="panel-box sticky-engine">
           <div class="panel-header">
-            <h3>Decision Engine (Սիմուլյացիայի Արդյունք)</h3>
+            <h3 id="engineTitle">Decision Engine (Սիմուլյացիայի Արդյունք)</h3>
           </div>
 
           <div class="result-card">
-            <div class="result-label">Account State (Հաշվի Կարգավիճակ)</div>
+            <div class="result-label" id="engineStateLabel">Account State (Հաշվի Կարգավիճակ)</div>
             <div id="engineState"></div>
           </div>
 
           <div class="result-card">
-            <div class="result-label">System Reason (Համակարգային Պատճառ)</div>
+            <div class="result-label" id="engineReasonLabel">System Reason (Համակարգային Պատճառ)</div>
             <div class="reason-text" id="engineReason">—</div>
           </div>
 
           <div class="result-card">
-            <div class="result-label">Ընտրված Թեգեր (<span id="selectedCount">0</span>)</div>
+            <div class="result-label"><span id="selectedTagsLabel">Ընտրված Թեգեր</span> (<span id="selectedCount">0</span>)</div>
             <div class="chips-wrap" id="engineSelectedTags" style="margin-top: 6px;"></div>
           </div>
 
@@ -1153,7 +1196,7 @@
           </div>
 
           <div class="result-card" style="margin-bottom: 0;">
-            <div class="result-label">Գեներացված Casino Risk Նոթ (Standard Note)</div>
+            <div class="result-label" id="crmNoteLabel">Գեներացված Casino Risk Նոթ (Standard Note)</div>
             <div class="crm-box" id="crmOutput"></div>
             <button class="btn-copy" id="copyBtn" onclick="copyCrmNote()">Պատճենել Casino Risk Նոթը (Copy Note)</button>
           </div>
@@ -1178,11 +1221,11 @@
           <thead>
             <tr>
               <th>#</th>
-              <th>Սցենար (Case Scenario)</th>
+              <th id="thScenario">Սցենար (Case Scenario)</th>
               <th>Account State</th>
               <th>System Reason</th>
-              <th>Պարտադիր Թեգեր (Multi-Tag Combination)</th>
-              <th>Reference Ֆորմատ</th>
+              <th id="thTags">Պարտադիր Թեգեր (Multi-Tag Combination)</th>
+              <th id="thRef">Reference Ֆորմատ</th>
             </tr>
           </thead>
           <tbody id="matrixBody"></tbody>
@@ -1192,6 +1235,113 @@
   </div>
 
   <script>
+    let currentLang = "hy";
+
+    const UI_STRINGS = {
+      hy: {
+        headerSubtitle: "Հաճախորդների թեգավորման, սեգմենտավորման և ֆռոդի կանխարգելման միասնական 24/7 համակարգ",
+        exportBtnText: "Տպել / Export PDF",
+        kpi1Title: "Սեղմեք՝ կատեգորիաների ցանկը տեսնելու համար",
+        kpi1Label: "ԿԱՏԵԳՈՐԻԱՆԵՐ",
+        kpi1Value: "4 Կատեգորիա",
+        kpi1Sub: "Հիմնական բաժիններ",
+        kpi2Title: "Սեղմեք՝ բոլոր 19 թեգերը բացելու համար",
+        kpi2Label: "ՍՏԱՆԴԱՐՏ ԹԵԳԵՐ",
+        kpi2Value: "19 Թեգ",
+        kpi2Sub: "Multi-Tag System",
+        kpi3Title: "Անցնել Live Flow Սիմուլյատոր",
+        kpi3Label: "ՖՌՈԴԻ ԸՆԴԳՐԿՈՒՄ",
+        kpi3Value: "100% Ծածկույթ",
+        kpi3Sub: "Product + KYC + Network",
+        kpi4Title: "Անցնել SOP Matrix քարտեզ",
+        kpi4Label: "ՍՏԱՆԴԱՐՏ SOP",
+        kpi4Value: "10 Սցենար",
+        kpi4Sub: "24/7 SOP Flow",
+        tab1Text: "1. Taxonomy Explorer (Կատեգորիաներ և Թեգեր)",
+        tab2Text: "2. Live Flow Simulator (Սիմուլյատոր)",
+        tab3Text: "3. SOP Matrix (Գործառնական Քարտեզ)",
+        taxonomySearchPlaceholder: "Փնտրել թեգ (օր. Live Casino, P2P, Verification, Photoshop)...",
+        riskFilterLabel: "Ռիսկի մակարդակ՝",
+        filterAllBtn: "Բոլորը",
+        expandAllBtn: "Բացել բոլորը",
+        collapseAllBtn: "Փակել բոլորը",
+        catBadge: "ԿԱՏԵԳՈՐԻԱ",
+        tagBadge: "ԹԵԳ",
+        tagCountUnit: "Թեգ",
+        simShortcut: "Սիմուլյացիա ➔",
+        presetsTitle: "Արագ Սցենարներ (Standard SOP Presets)",
+        resetBtn: "Մաքրել (Reset)",
+        selectTagsTitle: "Ընտրեք թեգերը ըստ կատեգորիաների",
+        presetActiveTag: "✓ ԱԿՏԻՎ",
+        selectedUnit: "ընտրված",
+        subSelectLabel: "Ընտրեք վերիֆիկացիայի ենթատեսակը (Sub-type)՝",
+        engineTitle: "Decision Engine (Սիմուլյացիայի Արդյունք)",
+        engineStateLabel: "Account State (Հաշվի Կարգավիճակ)",
+        engineReasonLabel: "System Reason (Համակարգային Պատճառ)",
+        selectedTagsLabel: "Ընտրված Թեգեր",
+        noTagSelected: "Թեգ ընտրված չէ",
+        refPlaceholder: "Օր. TG-258940 կամ Linked IDs...",
+        crmNoteLabel: "Գեներացված Casino Risk Նոթ (Standard Note)",
+        copyBtn: "Պատճենել Casino Risk Նոթը (Copy Note)",
+        copiedBtn: "✓ Պատճենված է (Copied!)",
+        matrixSearchPlaceholder: "Փնտրել սցենար, թեգ կամ կարգավիճակ...",
+        thScenario: "Սցենար (Case Scenario)",
+        thTags: "Պարտադիր Թեգեր (Multi-Tag Combination)",
+        thRef: "Reference Ֆորմատ"
+      },
+      en: {
+        headerSubtitle: "Unified 24/7 Customer Tagging, Segmentation & Fraud Prevention Framework",
+        exportBtnText: "Print / Export PDF",
+        kpi1Title: "Click to view collapsed categories list",
+        kpi1Label: "CATEGORIES",
+        kpi1Value: "4 Categories",
+        kpi1Sub: "Core Classifications",
+        kpi2Title: "Click to expand all 19 tags",
+        kpi2Label: "STANDARD TAGS",
+        kpi2Value: "19 Tags",
+        kpi2Sub: "Multi-Tag System",
+        kpi3Title: "Go to Live Flow Simulator",
+        kpi3Label: "FRAUD COVERAGE",
+        kpi3Value: "100% Coverage",
+        kpi3Sub: "Product + KYC + Network",
+        kpi4Title: "Go to SOP Matrix",
+        kpi4Label: "STANDARD SOP",
+        kpi4Value: "10 Scenarios",
+        kpi4Sub: "24/7 SOP Flow",
+        tab1Text: "1. Taxonomy Explorer (Categories & Tags)",
+        tab2Text: "2. Live Flow Simulator",
+        tab3Text: "3. SOP Matrix (Operational Map)",
+        taxonomySearchPlaceholder: "Search tag (e.g. Live Casino, P2P, Verification, Photoshop)...",
+        riskFilterLabel: "Risk Level:",
+        filterAllBtn: "All",
+        expandAllBtn: "Expand All",
+        collapseAllBtn: "Collapse All",
+        catBadge: "CATEGORY",
+        tagBadge: "TAG",
+        tagCountUnit: "Tags",
+        simShortcut: "Simulate ➔",
+        presetsTitle: "Quick Scenarios (Standard SOP Presets)",
+        resetBtn: "Reset",
+        selectTagsTitle: "Select Tags by Category",
+        presetActiveTag: "✓ ACTIVE",
+        selectedUnit: "selected",
+        subSelectLabel: "Select Verification Sub-type:",
+        engineTitle: "Decision Engine (Simulation Result)",
+        engineStateLabel: "Account State",
+        engineReasonLabel: "System Reason",
+        selectedTagsLabel: "Selected Tags",
+        noTagSelected: "No tag selected",
+        refPlaceholder: "e.g. TG-258940 or Linked IDs...",
+        crmNoteLabel: "Generated Casino Risk Note (Standard Note)",
+        copyBtn: "Copy Casino Risk Note",
+        copiedBtn: "✓ Copied!",
+        matrixSearchPlaceholder: "Search scenario, tag, or status...",
+        thScenario: "Case Scenario",
+        thTags: "Required Tags (Multi-Tag Combination)",
+        thRef: "Reference Format"
+      }
+    };
+
     const VERIFICATION_SUBTYPES = [
       "KYCAID Static Link",
       "Verification via Call",
@@ -1204,44 +1354,224 @@
       {
         id: "cat-1",
         name: "CASINO PRODUCT & GAME FRAUD",
-        subtitle: "Խաղային ուղղվածություն, ֆռոդ և խաղային սահմանափակումներ",
+        subtitle: {
+          hy: "Խաղային ուղղվածություն, ֆռոդ և խաղային սահմանափակումներ",
+          en: "Gaming product verticals, fraud schemes, and game-level restrictions"
+        },
         theme: "",
         tags: [
-          { name: "Live Casino Risk", desc: "Կասկածելի խաղադրույքներ կամ ստրատեգիաներ Live խաղերում (Roulette, Blackjack, Baccarat)", trigger: "Անոմալ խաղային վարքագիծ Live սեղաններին", risk: "High" },
-          { name: "Fast Games / Crash Risk", desc: "Անոմալ վարքագիծ և չարաշահում Fast / Crash խաղերում (Aviator, Mines և այլն)", trigger: "Կասկածելի խաղադրույքներ կամ ավտոմատացված ստրատեգիաներ", risk: "High" },
-          { name: "Slots / RTP Abuse", desc: "Սլոթերի մեխանիկայի կամ բոնուսային փուլերի կուտակման չարաշահում", trigger: "Բոնուսային ռաունդների կուտակում և չարաշահում", risk: "Medium" },
-          { name: "P2P Collusion", desc: "Խաղացողների միջև միտումնավոր պարտություններ և միջոցների փոխանցում P2P խաղերում", trigger: "Նարդի, Բլոտ, Պոկեր և այլ P2P խաղերում համաձայնեցված խաղ", risk: "Critical" },
-          { name: "Bonus Fraud", desc: "Բոնուսների չարաշահում (ներառյալ P2P-ի միջոցով բոնուսի լվացում և bonus hunting)", trigger: "Բոնուսային պայմանների միտումնավոր շրջանցում (ավտոմատ Blocked)", risk: "Critical" },
-          { name: "Game Bug / Exploit", desc: "Խաղային պրովայդերի տեխնիկական սխալի (bug) միտումնավոր օգտագործում շահույթի համար", trigger: "Տեխնիկական խոցելիության շահագործում", risk: "Critical" },
-          { name: "Opposite Betting", desc: "Հակառակ խաղադրույքներ (օր.՝ Կարմիր/Սև) շրջանառություն ապահովելու նպատակով", trigger: "Առանց իրական ռիսկի խաղադրույքներ (Turnover abuse)", risk: "High" },
-          { name: "Provider / Game Blocked", desc: "Սահմանափակվել է միայն կոնկրետ խաղային պրովայդերի կամ խաղի (օր.՝ P2P, Skill games) հասանելիությունը", trigger: "Մասնակի սահմանափակում՝ միայն կոնկրետ խաղի/պրովայդերի մասով", risk: "Warning" },
-          { name: "Blacklist", desc: "Հաճախորդը բացառվում է CRM թիրախավորումներից, ակցիաներից և մարքեթինգային առաջարկներից (հաշիվը մնում է Active)", trigger: "CRM թիրախներից և ակցիաներից բացառում (CRM & Promo Exclusion)", risk: "Medium" },
-          { name: "Under Investigation by CR", desc: "Հաշիվը գտնվում է Casino Risk բաժնի ընթացիկ ուսումնասիրության և վերահսկողության փուլում", trigger: "Ակտիվ խաղային վերլուծություն՝ մինչև վերջնական որոշում", risk: "Tool/Process" }
+          {
+            name: "Live Casino Risk",
+            desc: {
+              hy: "Կասկածելի խաղադրույքներ կամ ստրատեգիաներ Live խաղերում (Roulette, Blackjack, Baccarat)",
+              en: "Suspicious betting patterns or irregular strategies in Live Casino games (Roulette, Blackjack, Baccarat)"
+            },
+            trigger: {
+              hy: "Անոմալ խաղային վարքագիծ Live սեղաններին",
+              en: "Anomalous gameplay behavior at Live dealer tables"
+            },
+            risk: "High"
+          },
+          {
+            name: "Fast Games / Crash Risk",
+            desc: {
+              hy: "Անոմալ վարքագիծ և չարաշահում Fast / Crash խաղերում (Aviator, Mines և այլն)",
+              en: "Anomalous behavior and abuse in Fast / Crash games (Aviator, Mines, etc.)"
+            },
+            trigger: {
+              hy: "Կասկածելի խաղադրույքներ կամ ավտոմատացված ստրատեգիաներ",
+              en: "Suspicious bet sizing or automated betting scripts/strategies"
+            },
+            risk: "High"
+          },
+          {
+            name: "Slots / RTP Abuse",
+            desc: {
+              hy: "Սլոթերի մեխանիկայի կամ բոնուսային փուլերի կուտակման չարաշահում",
+              en: "Abuse of slot mechanics or bonus round feature hoarding/delayed triggering"
+            },
+            trigger: {
+              hy: "Բոնուսային ռաունդների կուտակում և չարաշահում",
+              en: "Bonus round accumulation and RTP manipulation"
+            },
+            risk: "Medium"
+          },
+          {
+            name: "P2P Collusion",
+            desc: {
+              hy: "Խաղացողների միջև միտումնավոր պարտություններ և միջոցների փոխանցում P2P խաղերում",
+              en: "Intentional chip dumping and coordinated fund transfers between players in P2P games"
+            },
+            trigger: {
+              hy: "Նարդի, Բլոտ, Պոկեր և այլ P2P խաղերում համաձայնեցված խաղ",
+              en: "Collusive play in Backgammon, Blot, Poker, and other P2P verticals"
+            },
+            risk: "Critical"
+          },
+          {
+            name: "Bonus Fraud",
+            desc: {
+              hy: "Բոնուսների չարաշահում (ներառյալ P2P-ի միջոցով բոնուսի լվացում և bonus hunting)",
+              en: "Promotion and bonus abuse (including P2P bonus laundering and coordinated bonus hunting)"
+            },
+            trigger: {
+              hy: "Բոնուսային պայմանների միտումնավոր շրջանցում (ավտոմատ Blocked)",
+              en: "Intentional circumvention of bonus terms (triggers Blocked state)"
+            },
+            risk: "Critical"
+          },
+          {
+            name: "Game Bug / Exploit",
+            desc: {
+              hy: "Խաղային պրովայդերի տեխնիկական սխալի (bug) միտումնավոր օգտագործում շահույթի համար",
+              en: "Intentional exploitation of a game provider technical bug or glitch for financial gain"
+            },
+            trigger: {
+              hy: "Տեխնիկական խոցելիության շահագործում",
+              en: "Confirmed exploitation of technical vulnerability"
+            },
+            risk: "Critical"
+          },
+          {
+            name: "Opposite Betting",
+            desc: {
+              hy: "Հակառակ խաղադրույքներ (օր.՝ Կարմիր/Սև) շրջանառություն ապահովելու նպատակով",
+              en: "Opposing bets (e.g., Red/Black, Player/Banker) placed to generate risk-free turnover"
+            },
+            trigger: {
+              hy: "Առանց իրական ռիսկի խաղադրույքներ (Turnover abuse)",
+              en: "Zero-margin wagering patterns (Turnover / AML abuse)"
+            },
+            risk: "High"
+          },
+          {
+            name: "Provider / Game Blocked",
+            desc: {
+              hy: "Սահմանափակվել է միայն կոնկրետ խաղային պրովայդերի կամ խաղի (օր.՝ P2P, Skill games) հասանելիությունը",
+              en: "Access restricted solely to a specific game provider or vertical (e.g., P2P, Skill games)"
+            },
+            trigger: {
+              hy: "Մասնակի սահմանափակում՝ միայն կոնկրետ խաղի/պրովայդերի մասով",
+              en: "Partial restriction applied at game or provider level"
+            },
+            risk: "Warning"
+          },
+          {
+            name: "Blacklist",
+            desc: {
+              hy: "Հաճախորդը բացառվում է CRM թիրախավորումներից, ակցիաներից և մարքեթինգային առաջարկներից (հաշիվը մնում է Active)",
+              en: "Player excluded from CRM targeting, promotional campaigns, and marketing offers (account remains Active)"
+            },
+            trigger: {
+              hy: "CRM թիրախներից և ակցիաներից բացառում (CRM & Promo Exclusion)",
+              en: "CRM & Promotional Exclusion while keeping account active"
+            },
+            risk: "Medium"
+          },
+          {
+            name: "Under Investigation by CR",
+            desc: {
+              hy: "Հաշիվը գտնվում է Casino Risk բաժնի ընթացիկ ուսումնասիրության և վերահսկողության փուլում",
+              en: "Account is under active monitoring and gameplay review by the Casino Risk unit"
+            },
+            trigger: {
+              hy: "Ակտիվ խաղային վերլուծություն՝ մինչև վերջնական որոշում",
+              en: "Ongoing gameplay investigation pending final risk decision"
+            },
+            risk: "Tool/Process"
+          }
         ]
       },
       {
         id: "cat-2",
         name: "BLOCKED BY IDENTITY ISSUE",
-        subtitle: "Ինքնության և փաստաթղթերի խախտումներով արգելափակում (ներառյալ անչափահասների դեպքերը)",
+        subtitle: {
+          hy: "Ինքնության և փաստաթղթերի խախտումներով արգելափակում (ներառյալ անչափահասների դեպքերը)",
+          en: "Account blocks resulting from identity, document, or age verification violations"
+        },
         theme: "cat-crimson",
         tags: [
-          { name: "Account Used by Another Person", desc: "Հաշվից փաստացի օգտվում է երրորդ անձ (3rd party usage)", trigger: "Զանգով կամ տեխնիկական տվյալներով հաստատված այլ անձի օգտագործում", risk: "Critical" },
-          { name: "Photoshop / AI", desc: "Գրաֆիկական խմբագրիչով կեղծված (Photoshop) կամ AI գեներացված փաստաթուղթ / Deepfake սելֆի", trigger: "Կեղծված փաստաթուղթ կամ AI գեներացված ID/սելֆի", risk: "Critical" },
-          { name: "Data Inconsistency", desc: "Անձնական տվյալների անհամապատասխանություն կամ դուպլիկատ հաշվում կեղծ տվյալներ", trigger: "Անուն/ազգանուն, ծննդյան թիվ կամ փաստաթղթի տվյալների տարբերություն", risk: "High" },
-          { name: "Fake User / Duplicate CNP", desc: "Գրանցում կեղծ տվյալներով կամ արդեն օգտագործվող CNP-ով", trigger: "Նույն անձնական համարով (CNP) կրկնակի գրանցման փորձ (Deleted)", risk: "Critical" },
-          { name: "Underage (<18) / Minor Involved", desc: "18-ը չլրացած անձի գրանցում կամ անչափահասի քարտի/փաստաթղթի ներգրավում", trigger: "Անչափահասի մասնակցություն (Պարտադիր Blocked, ոչ Deleted)", risk: "Critical" }
+          {
+            name: "Account Used by Another Person",
+            desc: {
+              hy: "Հաշվից փաստացի օգտվում է երրորդ անձ (3rd party usage)",
+              en: "Account is operated or accessed by an unauthorized third party"
+            },
+            trigger: {
+              hy: "Զանգով կամ տեխնիկական տվյալներով հաստատված այլ անձի օգտագործում",
+              en: "3rd-party usage confirmed via verification call or technical signals"
+            },
+            risk: "Critical"
+          },
+          {
+            name: "Photoshop / AI",
+            desc: {
+              hy: "Գրաֆիկական խմբագրիչով կեղծված (Photoshop) կամ AI գեներացված փաստաթուղթ / Deepfake սելֆի",
+              en: "Digitally altered (Photoshop) or AI-generated identity document / Deepfake selfie"
+            },
+            trigger: {
+              hy: "Կեղծված փաստաթուղթ կամ AI գեներացված ID/սելֆի",
+              en: "Forged document or synthetic AI ID/selfie detected"
+            },
+            risk: "Critical"
+          },
+          {
+            name: "Data Inconsistency",
+            desc: {
+              hy: "Անձնական տվյալների անհամապատասխանություն կամ դուպլիկատ հաշվում կեղծ տվյալներ",
+              en: "Mismatch between registered profile details and official identity documents"
+            },
+            trigger: {
+              hy: "Անուն/ազգանուն, ծննդյան թիվ կամ փաստաթղթի տվյալների տարբերություն",
+              en: "Discrepancy in full name, DOB, or ID credentials"
+            },
+            risk: "High"
+          },
+          {
+            name: "Fake User / Duplicate CNP",
+            desc: {
+              hy: "Գրանցում կեղծ տվյալներով կամ արդեն օգտագործվող CNP-ով",
+              en: "Registration using fabricated credentials or an already registered personal ID / CNP"
+            },
+            trigger: {
+              hy: "Նույն անձնական համարով (CNP) կրկնակի գրանցման փորձ (Deleted)",
+              en: "Duplicate registration attempt with an existing CNP (triggers Deleted state)"
+            },
+            risk: "Critical"
+          },
+          {
+            name: "Underage (<18) / Minor Involved",
+            desc: {
+              hy: "18-ը չլրացած անձի գրանցում կամ անչափահասի քարտի/փաստաթղթի ներգրավում",
+              en: "Registration by a minor (<18) or involvement of a minor's payment card/ID"
+            },
+            trigger: {
+              hy: "Անչափահասի մասնակցություն (Պարտադիր Blocked, ոչ Deleted)",
+              en: "Confirmed minor involvement (strictly Blocked, never Deleted)"
+            },
+            risk: "Critical"
+          }
         ]
       },
       {
         id: "cat-3",
         name: "UNDER INVESTIGATION FOR VERIFICATION",
-        subtitle: "Վերիֆիկացիայի փուլում գտնվող հաշիվներ և ստուգման մեթոդներ",
+        subtitle: {
+          hy: "Վերիֆիկացիայի փուլում գտնվող հաշիվներ և ստուգման մեթոդներ",
+          en: "Accounts pending KYC verification and approved authentication methods"
+        },
         theme: "cat-emerald",
         tags: [
           {
             name: "Verification Needed",
-            desc: "Պահանջվում է լրացուցիչ նույնականացում և վերիֆիկացիա հետևյալ տարբերակներից մեկով՝ KYCAID Static Link, Verification via Call, Selfie with Current Date, Potential VIP client without KYCaid verification, Additional Verification Requested",
-            trigger: "Վերիֆիկացիայի գործընթաց (ենթատեսակի ընտրությամբ)",
+            desc: {
+              hy: "Պահանջվում է լրացուցիչ նույնականացում և վերիֆիկացիա հետևյալ տարբերակներից մեկով՝ KYCAID Static Link, Verification via Call, Selfie with Current Date, Potential VIP client without KYCaid verification, Additional Verification Requested",
+              en: "Additional identity verification required via one of the following methods: KYCAID Static Link, Verification via Call, Selfie with Current Date, Potential VIP client without KYCaid verification, Additional Verification Requested"
+            },
+            trigger: {
+              hy: "Վերիֆիկացիայի գործընթաց (ենթատեսակի ընտրությամբ)",
+              en: "Active verification workflow (requires sub-type selection)"
+            },
             risk: "Tool/Process",
             subtypes: VERIFICATION_SUBTYPES
           }
@@ -1250,12 +1580,48 @@
       {
         id: "cat-4",
         name: "MULTI ACCOUNT",
-        subtitle: "Կրկնակի հաշիվներ, նույն սարք և կապակցված խմբեր",
+        subtitle: {
+          hy: "Կրկնակի հաշիվներ, նույն սարք և կապակցված խմբեր",
+          en: "Duplicate accounts, shared device fingerprints, and linked syndicates"
+        },
         theme: "cat-purple",
         tags: [
-          { name: "Duplicate Account", desc: "Նույն անձի կողմից բացված կրկնակի հաշիվ", trigger: "Մեկ անձի անունով երկրորդ կամ ավելի հաշիվների առկայություն", risk: "High" },
-          { name: "Same Device", desc: "Միևնույն սարքից (Device) մուտք գործած տարբեր հաշիվներ", trigger: "Նույն Device ID / Fingerprint համընկնում տարբեր հաշիվներում", risk: "Medium" },
-          { name: "Syndicate / Linked Group", desc: "Համակարգված գործող կապակցված հաշիվների խումբ (Active մոնիթորինգի տակ)", trigger: "Խմբային սխեմաներ (P2P, բոնուս հանթինգ և այլն)", risk: "High" }
+          {
+            name: "Duplicate Account",
+            desc: {
+              hy: "Նույն անձի կողմից բացված կրկնակի հաշիվ",
+              en: "Secondary or multiple accounts created and owned by the same individual"
+            },
+            trigger: {
+              hy: "Մեկ անձի անունով երկրորդ կամ ավելի հաշիվների առկայություն",
+              en: "Confirmed ownership of multiple accounts by one person"
+            },
+            risk: "High"
+          },
+          {
+            name: "Same Device",
+            desc: {
+              hy: "Միևնույն սարքից (Device) մուտք գործած տարբեր հաշիվներ",
+              en: "Multiple distinct accounts accessed from the exact same physical device"
+            },
+            trigger: {
+              hy: "Նույն Device ID / Fingerprint համընկնում տարբեր հաշիվներում",
+              en: "Shared Device ID / Fingerprint match across separate accounts"
+            },
+            risk: "Medium"
+          },
+          {
+            name: "Syndicate / Linked Group",
+            desc: {
+              hy: "Համակարգված գործող կապակցված հաշիվների խումբ (Active մոնիթորինգի տակ)",
+              en: "Coordinated network of linked accounts operating together (under Active monitoring)"
+            },
+            trigger: {
+              hy: "Խմբային սխեմաներ (P2P, բոնուս հանթինգ և այլն)",
+              en: "Coordinated group activity (P2P collusion, bonus hunting, etc.)"
+            },
+            risk: "High"
+          }
         ]
       }
     ];
@@ -1263,7 +1629,10 @@
     const SOP_SCENARIOS = [
       {
         title: "KYC Verification Needed",
-        sub: "Ստանդարտ վերիֆիկացիայի հարցում (KYCAID Static Link / Call / Selfie)",
+        sub: {
+          hy: "Ստանդարտ վերիֆիկացիայի հարցում (KYCAID Static Link / Call / Selfie)",
+          en: "Standard KYC verification request (KYCAID Static Link / Call / Selfie)"
+        },
         state: "Blocked For Transactions",
         reason: "Identity Verification Issue",
         tags: ["Verification Needed"],
@@ -1272,7 +1641,10 @@
       },
       {
         title: "Live / Fast Games Anomaly",
-        sub: "Անոմալ վարքագիծ Live Casino կամ Fast/Crash խաղերում",
+        sub: {
+          hy: "Անոմալ վարքագիծ Live Casino կամ Fast/Crash խաղերում",
+          en: "Anomalous gameplay behavior in Live Casino or Fast/Crash games"
+        },
         state: "Active",
         reason: "—",
         tags: ["Live Casino Risk", "Fast Games / Crash Risk", "Under Investigation by CR"],
@@ -1280,7 +1652,10 @@
       },
       {
         title: "3rd Party Account Usage",
-        sub: "Հաստատված այլ անձի կողմից հաշվի օգտագործում",
+        sub: {
+          hy: "Հաստատված այլ անձի կողմից հաշվի օգտագործում",
+          en: "Confirmed operation of the account by an unauthorized third party"
+        },
         state: "Blocked",
         reason: "Identity Verification Issue",
         tags: ["Account Used by Another Person"],
@@ -1288,7 +1663,10 @@
       },
       {
         title: "Photoshop / AI Document Fraud",
-        sub: "Կեղծված կամ AI գեներացված փաստաթղթի ներկայացում",
+        sub: {
+          hy: "Կեղծված կամ AI գեներացված փաստաթղթի ներկայացում",
+          en: "Submission of forged (Photoshop) or AI-generated identity documents"
+        },
         state: "Blocked",
         reason: "Identity Verification Issue",
         tags: ["Photoshop / AI"],
@@ -1296,7 +1674,10 @@
       },
       {
         title: "P2P Collusion & Linked Group",
-        sub: "P2P միտումնավոր պարտություն կամ պրովայդերի սահմանափակում",
+        sub: {
+          hy: "P2P միտումնավոր պարտություն կամ պրովայդերի սահմանափակում",
+          en: "Intentional P2P chip dumping or game/provider-level restriction"
+        },
         state: "Active",
         reason: "—",
         tags: ["P2P Collusion", "Syndicate / Linked Group", "Provider / Game Blocked"],
@@ -1304,7 +1685,10 @@
       },
       {
         title: "Bonus Fraud (Confirmed Abuse)",
-        sub: "Բոնուսային պայմանների չարաշահում կամ լվացում",
+        sub: {
+          hy: "Բոնուսային պայմանների չարաշահում կամ լվացում",
+          en: "Confirmed abuse or laundering of promotional bonus funds"
+        },
         state: "Blocked",
         reason: "Fraud or Suspicious Activity",
         tags: ["Bonus Fraud"],
@@ -1312,7 +1696,10 @@
       },
       {
         title: "Underage Gambling (<18)",
-        sub: "Անչափահասի գրանցում կամ անչափահասի քարտի օգտագործում",
+        sub: {
+          hy: "Անչափահասի գրանցում կամ անչափահասի քարտի օգտագործում",
+          en: "Minor (<18) registration or involvement of a minor's payment card"
+        },
         state: "Blocked",
         reason: "Underage Gambling",
         tags: ["Underage (<18) / Minor Involved"],
@@ -1320,7 +1707,10 @@
       },
       {
         title: "Fake User / Duplicate CNP",
-        sub: "Արդեն օգտագործվող CNP-ով կեղծ գրանցման հայտ",
+        sub: {
+          hy: "Արդեն օգտագործվող CNP-ով կեղծ գրանցման հայտ",
+          en: "Fake registration attempt using an already existing CNP / personal ID"
+        },
         state: "Deleted",
         reason: "Violation of terms and conditions",
         tags: ["Fake User / Duplicate CNP", "Duplicate Account"],
@@ -1328,7 +1718,10 @@
       },
       {
         title: "CRM & Promo Exclusion (Blacklist)",
-        sub: "Հաճախորդի բացառում CRM թիրախներից և ակցիաներից",
+        sub: {
+          hy: "Հաճախորդի բացառում CRM թիրախներից և ակցիաներից",
+          en: "Exclusion of player from CRM targeting and promotional campaigns"
+        },
         state: "Active",
         reason: "—",
         tags: ["Blacklist"],
@@ -1336,7 +1729,10 @@
       },
       {
         title: "Potential VIP Client (No KYCAID)",
-        sub: "Պոտենցիալ VIP հաճախորդ՝ առանց KYCAID ստուգման",
+        sub: {
+          hy: "Պոտենցիալ VIP հաճախորդ՝ առանց KYCAID ստուգման",
+          en: "Potential VIP player flagged without mandatory KYCAID verification"
+        },
         state: "Active",
         reason: "—",
         tags: ["Verification Needed"],
@@ -1350,6 +1746,72 @@
     let selectedTags = new Set(["Verification Needed"]);
     let selectedVerificationSubtype = "KYCAID Static Link";
     let activePresetIdx = 0;
+
+    function t(obj) {
+      return typeof obj === "string" ? obj : (obj[currentLang] || obj.hy);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.getElementById("lang-hy").classList.toggle("active", lang === "hy");
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+
+      const s = UI_STRINGS[lang];
+      document.getElementById("headerSubtitle").textContent = s.headerSubtitle;
+      document.getElementById("exportBtnText").textContent = s.exportBtnText;
+
+      document.getElementById("kpiCard1").title = s.kpi1Title;
+      document.getElementById("kpi1Label").textContent = s.kpi1Label;
+      document.getElementById("kpi1Value").textContent = s.kpi1Value;
+      document.getElementById("kpi1Sub").textContent = s.kpi1Sub;
+
+      document.getElementById("kpiCard2").title = s.kpi2Title;
+      document.getElementById("kpi2Label").textContent = s.kpi2Label;
+      document.getElementById("kpi2Value").textContent = s.kpi2Value;
+      document.getElementById("kpi2Sub").textContent = s.kpi2Sub;
+
+      document.getElementById("kpiCard3").title = s.kpi3Title;
+      document.getElementById("kpi3Label").textContent = s.kpi3Label;
+      document.getElementById("kpi3Value").textContent = s.kpi3Value;
+      document.getElementById("kpi3Sub").textContent = s.kpi3Sub;
+
+      document.getElementById("kpiCard4").title = s.kpi4Title;
+      document.getElementById("kpi4Label").textContent = s.kpi4Label;
+      document.getElementById("kpi4Value").textContent = s.kpi4Value;
+      document.getElementById("kpi4Sub").textContent = s.kpi4Sub;
+
+      document.getElementById("tab1Text").textContent = s.tab1Text;
+      document.getElementById("tab2Text").textContent = s.tab2Text;
+      document.getElementById("tab3Text").textContent = s.tab3Text;
+
+      document.getElementById("taxonomySearch").placeholder = s.taxonomySearchPlaceholder;
+      document.getElementById("riskFilterLabel").textContent = s.riskFilterLabel;
+      document.getElementById("filterAllBtn").textContent = s.filterAllBtn;
+      document.getElementById("expandAllBtn").textContent = s.expandAllBtn;
+      document.getElementById("collapseAllBtn").textContent = s.collapseAllBtn;
+
+      document.getElementById("presetsTitle").textContent = s.presetsTitle;
+      document.getElementById("resetBtn").textContent = s.resetBtn;
+      document.getElementById("selectTagsTitle").textContent = s.selectTagsTitle;
+      document.getElementById("engineTitle").textContent = s.engineTitle;
+      document.getElementById("engineStateLabel").textContent = s.engineStateLabel;
+      document.getElementById("engineReasonLabel").textContent = s.engineReasonLabel;
+      document.getElementById("selectedTagsLabel").textContent = s.selectedTagsLabel;
+      document.getElementById("refInput").placeholder = s.refPlaceholder;
+      document.getElementById("crmNoteLabel").textContent = s.crmNoteLabel;
+      document.getElementById("copyBtn").textContent = s.copyBtn;
+
+      document.getElementById("matrixSearch").placeholder = s.matrixSearchPlaceholder;
+      document.getElementById("thScenario").textContent = s.thScenario;
+      document.getElementById("thTags").textContent = s.thTags;
+      document.getElementById("thRef").textContent = s.thRef;
+
+      renderTaxonomy();
+      renderSimulator();
+      renderMatrix();
+    }
 
     function switchTab(tabName) {
       document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
@@ -1400,18 +1862,21 @@
     }
 
     function renderTaxonomy() {
+      const s = UI_STRINGS[currentLang];
       const q = document.getElementById("taxonomySearch").value.trim().toLowerCase();
       const container = document.getElementById("taxonomyContainer");
       container.innerHTML = "";
 
       CATEGORIES.forEach(cat => {
-        const filteredTags = cat.tags.filter(t => {
-          const matchesRisk = activeRiskFilter === "ALL" || t.risk === activeRiskFilter;
-          const matchesSub = t.subtypes && t.subtypes.some(s => s.toLowerCase().includes(q));
+        const filteredTags = cat.tags.filter(tag => {
+          const matchesRisk = activeRiskFilter === "ALL" || tag.risk === activeRiskFilter;
+          const matchesSub = tag.subtypes && tag.subtypes.some(sub => sub.toLowerCase().includes(q));
           const matchesQuery = !q ||
-            t.name.toLowerCase().includes(q) ||
-            t.desc.toLowerCase().includes(q) ||
-            t.trigger.toLowerCase().includes(q) ||
+            tag.name.toLowerCase().includes(q) ||
+            tag.desc.hy.toLowerCase().includes(q) ||
+            tag.desc.en.toLowerCase().includes(q) ||
+            tag.trigger.hy.toLowerCase().includes(q) ||
+            tag.trigger.en.toLowerCase().includes(q) ||
             cat.name.toLowerCase().includes(q) ||
             matchesSub;
           return matchesRisk && matchesQuery;
@@ -1423,10 +1888,10 @@
         const card = document.createElement("div");
         card.className = `category-card ${cat.theme} ${isCollapsed ? "collapsed" : ""}`;
 
-        const tagsHtml = filteredTags.map(t => {
-          const subHtml = t.subtypes ? `
+        const tagsHtml = filteredTags.map(tag => {
+          const subHtml = tag.subtypes ? `
             <div class="sub-methods-list">
-              ${t.subtypes.map(s => `<span class="sub-method-pill">${s}</span>`).join("")}
+              ${tag.subtypes.map(sub => `<span class="sub-method-pill">${sub}</span>`).join("")}
             </div>
           ` : "";
 
@@ -1434,16 +1899,16 @@
             <div class="tag-item">
               <div class="tag-main">
                 <div class="tag-title-row">
-                  <span class="tag-label-badge">ԹԵԳ</span>
-                  <span class="tag-name">${t.name}</span>
+                  <span class="tag-label-badge">${s.tagBadge}</span>
+                  <span class="tag-name">${tag.name}</span>
                 </div>
-                <div class="tag-desc">${t.desc}</div>
+                <div class="tag-desc">${t(tag.desc)}</div>
                 ${subHtml}
-                <div class="tag-trigger"><strong>Trigger:</strong> ${t.trigger}</div>
+                <div class="tag-trigger"><strong>Trigger:</strong> ${t(tag.trigger)}</div>
               </div>
               <div class="tag-meta-right">
-                <span class="risk-badge ${getRiskBadgeClass(t.risk)}">${t.risk}</span>
-                <button type="button" class="sim-shortcut" onclick="testTagInSimulator('${t.name.replace(/'/g, "\'")}')">Սիմուլյացիա ➔</button>
+                <span class="risk-badge ${getRiskBadgeClass(tag.risk)}">${tag.risk}</span>
+                <button type="button" class="sim-shortcut" onclick="testTagInSimulator('${tag.name.replace(/'/g, "\'")}')">${s.simShortcut}</button>
               </div>
             </div>
           `;
@@ -1453,13 +1918,13 @@
           <div class="category-header" onclick="toggleSingleCategory('${cat.id}')">
             <div class="cat-title-wrap">
               <div class="cat-badge-row">
-                <span class="cat-badge">ԿԱՏԵԳՈՐԻԱ</span>
+                <span class="cat-badge">${s.catBadge}</span>
                 <h2>${cat.name}</h2>
               </div>
-              <p>${cat.subtitle}</p>
+              <p>${t(cat.subtitle)}</p>
             </div>
             <div class="cat-right">
-              <span class="tag-count-pill">${filteredTags.length} Թեգ</span>
+              <span class="tag-count-pill">${filteredTags.length} ${s.tagCountUnit}</span>
               <div class="chevron-btn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <polyline points="6 9 12 15 18 9"/>
@@ -1566,22 +2031,23 @@
     }
 
     function renderSimulator() {
+      const s = UI_STRINGS[currentLang];
       const presetsEl = document.getElementById("presetsContainer");
       presetsEl.innerHTML = SOP_SCENARIOS.map((sc, idx) => `
         <button class="preset-btn ${activePresetIdx === idx ? "active" : ""}" onclick="applyPreset(${idx})">
           <span>${sc.title}</span>
-          ${activePresetIdx === idx ? '<span class="preset-active-tag">✓ ԱԿՏԻՎ</span>' : ""}
+          ${activePresetIdx === idx ? `<span class="preset-active-tag">${s.presetActiveTag}</span>` : ""}
         </button>
       `).join("");
 
       const tagsEl = document.getElementById("simulatorTagsContainer");
       tagsEl.innerHTML = CATEGORIES.map(cat => {
-        const countInCat = cat.tags.filter(t => selectedTags.has(t.name)).length;
-        const chipsHtml = cat.tags.map(t => {
-          const isSel = selectedTags.has(t.name);
+        const countInCat = cat.tags.filter(tag => selectedTags.has(tag.name)).length;
+        const chipsHtml = cat.tags.map(tag => {
+          const isSel = selectedTags.has(tag.name);
           return `
-            <button class="tag-chip ${isSel ? "selected" : ""}" onclick="toggleSimTag('${t.name.replace(/'/g, "\'")}')">
-              ${isSel ? "✓ " : ""}${t.name}
+            <button class="tag-chip ${isSel ? "selected" : ""}" onclick="toggleSimTag('${tag.name.replace(/'/g, "\'")}')">
+              ${isSel ? "✓ " : ""}${tag.name}
             </button>
           `;
         }).join("");
@@ -1590,7 +2056,7 @@
         if (cat.id === "cat-3" && selectedTags.has("Verification Needed")) {
           subtypeHtml = `
             <div class="sub-select-box">
-              <label class="sub-select-label">Ընտրեք վերիֆիկացիայի ենթատեսակը (Sub-type)՝</label>
+              <label class="sub-select-label">${s.subSelectLabel}</label>
               <select class="sub-select" onchange="changeVerificationSubtype(this.value)">
                 ${VERIFICATION_SUBTYPES.map(st => `<option value="${st}" ${selectedVerificationSubtype === st ? "selected" : ""}>${st}</option>`).join("")}
               </select>
@@ -1602,7 +2068,7 @@
           <div class="sim-cat-group">
             <div class="sim-cat-title">
               <span>${cat.name}</span>
-              <span>${countInCat > 0 ? countInCat + " ընտրված" : ""}</span>
+              <span>${countInCat > 0 ? countInCat + " " + s.selectedUnit : ""}</span>
             </div>
             <div class="chips-wrap">${chipsHtml}</div>
             ${subtypeHtml}
@@ -1614,6 +2080,7 @@
     }
 
     function updateEngine() {
+      const s = UI_STRINGS[currentLang];
       const tagsArr = Array.from(selectedTags);
       const decision = evaluateRules(tagsArr);
       const refVal = document.getElementById("refInput").value.trim() || "N/A";
@@ -1624,29 +2091,29 @@
       document.getElementById("engineReason").textContent = decision.reason;
       document.getElementById("selectedCount").textContent = tagsArr.length;
 
-      const displayTags = tagsArr.map(t =>
-        t === "Verification Needed" ? `Verification Needed (${selectedVerificationSubtype})` : t
+      const displayTags = tagsArr.map(tag =>
+        tag === "Verification Needed" ? `Verification Needed (${selectedVerificationSubtype})` : tag
       );
 
       const selContainer = document.getElementById("engineSelectedTags");
       if (displayTags.length === 0) {
-        selContainer.innerHTML = `<span style="color: var(--text-muted); font-size: 12px;">Թեգ ընտրված չէ</span>`;
+        selContainer.innerHTML = `<span style="color: var(--text-muted); font-size: 12px;">${s.noTagSelected}</span>`;
       } else {
-        selContainer.innerHTML = displayTags.map(t => `<span class="matrix-tag-badge">${t}</span>`).join("");
+        selContainer.innerHTML = displayTags.map(tag => `<span class="matrix-tag-badge">${tag}</span>`).join("");
       }
 
-      const tagsFormatted = displayTags.length > 0 ? displayTags.map(t => `[${t}]`).join(" + ") : "[None]";
+      const tagsFormatted = displayTags.length > 0 ? displayTags.map(tag => `[${tag}]`).join(" + ") : "[None]";
       const crmText = `State: ${decision.state}\nReason: ${decision.reason}\nTags: ${tagsFormatted}\nReference: ${refVal}`;
       document.getElementById("crmOutput").textContent = crmText;
     }
 
     function copyCrmNote() {
+      const s = UI_STRINGS[currentLang];
       const text = document.getElementById("crmOutput").textContent;
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById("copyBtn");
-        const orig = btn.textContent;
-        btn.textContent = "✓ Պատճենված է (Copied!)";
-        setTimeout(() => { btn.textContent = orig; }, 1600);
+        btn.textContent = s.copiedBtn;
+        setTimeout(() => { btn.textContent = UI_STRINGS[currentLang].copyBtn; }, 1600);
       });
     }
 
@@ -1658,16 +2125,17 @@
       SOP_SCENARIOS.forEach((sc, idx) => {
         const match = !q ||
           sc.title.toLowerCase().includes(q) ||
-          sc.sub.toLowerCase().includes(q) ||
+          sc.sub.hy.toLowerCase().includes(q) ||
+          sc.sub.en.toLowerCase().includes(q) ||
           sc.state.toLowerCase().includes(q) ||
           sc.reason.toLowerCase().includes(q) ||
-          sc.tags.some(t => t.toLowerCase().includes(q)) ||
+          sc.tags.some(tag => tag.toLowerCase().includes(q)) ||
           (sc.subtype && sc.subtype.toLowerCase().includes(q));
 
         if (!match) return;
 
-        const tagsHtml = sc.tags.map(t => {
-          const label = (t === "Verification Needed" && sc.subtype) ? `${t} (${sc.subtype})` : t;
+        const tagsHtml = sc.tags.map(tag => {
+          const label = (tag === "Verification Needed" && sc.subtype) ? `${tag} (${sc.subtype})` : tag;
           return `<span class="matrix-tag-badge">${label}</span>`;
         }).join("");
 
@@ -1676,7 +2144,7 @@
           <td class="row-num">${idx + 1}</td>
           <td>
             <div class="sop-title">${sc.title}</div>
-            <div class="sop-sub">${sc.sub}</div>
+            <div class="sop-sub">${t(sc.sub)}</div>
           </td>
           <td><span class="state-pill ${getStatePillClass(sc.state)}" style="font-size: 12px; padding: 4px 10px;">${sc.state}</span></td>
           <td style="font-weight: 600; color: #E2E8F0;">${sc.reason}</td>
@@ -1688,9 +2156,7 @@
     }
 
     // Initialize
-    renderTaxonomy();
-    renderSimulator();
-    renderMatrix();
+    setLanguage("hy");
   </script>
 </body>
 </html>
